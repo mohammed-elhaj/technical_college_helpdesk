@@ -1,3 +1,8 @@
 __pycache__/
-.git/
 .venv/
+
+# Local data
+*.db
+.env
+static/uploads/*
+!static/uploads/.gitkeep
