@@ -65,10 +65,10 @@ def logout():
 def dashboard():
     if current_user.is_admin:
         requests = Request.query.all()
-        problems_df = pd.DataFrame([
-            {'نوع المشكلة': req.problem_type, 'العدد': 1}
-            for req in requests
-        ])
+        problems_df = pd.DataFrame(
+            [{'نوع المشكلة': req.problem_type, 'العدد': 1} for req in requests],
+            columns=['نوع المشكلة', 'العدد'],  # keeps the chart working with no requests yet
+        )
         problems_df = problems_df.groupby('نوع المشكلة').sum().reset_index()
 
         fig = px.bar(problems_df, x='نوع المشكلة', y='العدد', title='توزيع انواع المشاكل')
@@ -144,10 +144,10 @@ def admin_stats():
         return redirect(url_for('main.dashboard'))
     
     # Create statistics for problem types
-    problems_df = pd.DataFrame([
-        {'problem': req.problem_type, 'count': 1}
-        for req in Request.query.all()
-    ])
+    problems_df = pd.DataFrame(
+        [{'problem': req.problem_type, 'count': 1} for req in Request.query.all()],
+        columns=['problem', 'count'],
+    )
     problems_df = problems_df.groupby('problem').sum().reset_index()
     
     fig = px.bar(problems_df, x='problem', y='count', title='Problem Types Distribution')
